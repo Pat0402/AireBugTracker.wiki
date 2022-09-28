@@ -1,1 +1,0 @@
-As a user, I want to view a list of open bugs, including their titles. 
