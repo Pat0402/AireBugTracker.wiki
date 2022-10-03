@@ -52,9 +52,6 @@ I took the specification literally so the models are as described, the only assu
 
 ![image](https://user-images.githubusercontent.com/10773429/193591239-98353447-28aa-499a-8c9d-a9bdce6f2949.png)
 
-## API
-A dotnet 6 Web API, uses dependency injection to inject the 3 layers mentioned above. It comes with
-
 ## CI
 
 There is a basic CI step that builds and runs unit tests using github actions, this triggers on a PR and Merge
