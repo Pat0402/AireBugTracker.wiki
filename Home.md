@@ -48,9 +48,12 @@ The solution implements the "Repository pattern" in a basic 3 tier way, I have s
 3. Service layer - concerned with business logic and calling repository methods.
 
 ## Data model
-I took the specification literally so the models are as described, the only assumption I made was that a bugs Title must be unique.
+* I took the specification literally so the models are as described, the only assumption I made was that a bugs Title must be unique.
+* I considered having multiple components to the name field but decided it was needless for the purposes of this application.
+* I also considered making the Users name unique but people can obviously have the same name (in a real application there would be a unique username to identify the person) 
+* I opted for auto generated ints for the PK, if this was a real application I would have probably gone with GUID/UUID, ints can become a nightmare if you need to migrate data to other instances or environments.
 
-![image](https://user-images.githubusercontent.com/10773429/193591239-98353447-28aa-499a-8c9d-a9bdce6f2949.png)
+![image](https://user-images.githubusercontent.com/10773429/193604013-6e5f55c2-e3b7-470a-9b11-f6028fc0f4ff.png)
 
 ## CI
 
