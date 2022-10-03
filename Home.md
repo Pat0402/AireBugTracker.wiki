@@ -122,7 +122,7 @@ Real time monitoring would be a must if the app was deployed on the internet. e.
 
 ### Filtering and search
 e.g. Filter bug list by open | closed | all
-search by title
+search by title<br>
 search bugs assigned to a given user
 
 
