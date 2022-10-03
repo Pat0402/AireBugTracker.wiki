@@ -28,6 +28,38 @@ This will spin up 3 containers, the api, web app and sql server.
 
 There is config to run on a local machine also but will require sql server, dotnet 6 and ef 6.4. I've only tested this config running through visual studio ide but I'm sure CLI commands will work if you set the env to Development.
 
+## Folder Structure
+```
++---AireBugTrackerApi
+|   +---Controllers
+|   +---Helpers
+|   \---Properties
++---AireBugTrackerWeb
+|   +---Controllers
+|   +---Models
+|   +---obj
+|   |   +---Container
+|   +---Properties
+|   +---Views
+|   |   +---Bug
+|   |   +---Shared
+|   |   \---User
+|   \---wwwroot
+|       +---css
+|       +---js
+|       \---lib
++---DatabaseContext
+|   +---Migrations
+|   +---Models
++---Repositories
++---RespositoryTests
+|   +---Helpers
++---Services
+|   +---Interfaces
+|   +---Models
++---ServiceTests
+```
+
 ## Project Management
 I used a Jira project to write barebones user stories and tasks to track progress. Branch naming largely uses the Jira task id as a prefix. 
 
@@ -56,7 +88,6 @@ The solution implements the "Repository pattern" in a basic 3 tier way, I have s
 ![image](https://user-images.githubusercontent.com/10773429/193605374-f00ddeec-69d2-4d2b-a257-21dbbf585e34.png)
 
 ## CI
-
 There is a basic CI step that builds and runs unit tests using github actions, this triggers on a PR and Merge
 
 ## Testing
