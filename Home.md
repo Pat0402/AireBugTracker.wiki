@@ -84,7 +84,7 @@ The solution implements the "Repository pattern" in a basic 3 tier way, I have s
 * I considered having multiple components to the name field but decided it was needless for the purposes of this application.
 * I also considered making the Users name unique but people can obviously have the same name (in a real application there would be a unique username to identify the person) 
 * I opted for auto generated ints for the PK, if this was a real application I would have probably gone with GUID/UUID, ints can become a nightmare if you need to migrate data to other instances or environments.
-* The requirements doc only mentioned two states: Open | Closed, I opted for a bool/bit in sql for this. In reality there would probably be more than two and would warrant a varchar with an encode list of states (maybe an enum or string consts) or a lookup table. It would likely need a state change table also e.g. (Opened at this time,  Assigned at this time etc..) 
+* The requirements doc only mentioned two states: Open | Closed, I opted for a bool/bit in sql for this. In reality there would probably be more than two and would warrant a varchar with an in code list of states (maybe an enum or string consts) or a lookup table. It would likely need a state change table also e.g. (Opened at this time,  Assigned at this time etc..) 
 
 ![image](https://user-images.githubusercontent.com/10773429/193605374-f00ddeec-69d2-4d2b-a257-21dbbf585e34.png)
 
@@ -121,15 +121,20 @@ Who can create and edit users (anyone right now)? Would need roles and permissio
 ### Monitoring
 Real time monitoring would be a must if the app was deployed on the internet. e.g. Is the application up are there server or client errors?
 
-### Filtering and search
+### Filtering, pagination and search
+Currently lacking all the standard stuff.
 e.g. Filter bug list by open | closed | all
 search by title<br>
 search bugs assigned to a given user
+get top N results
+sort on title
 
 ### Convenience actions
 At the moment you have to go into the edit bug ui, uncheck "IsOpen" and save to close a bug.<BR>
 It would be useful to be able to do this in the list UI and directly in the details UI
 
+### Localisation 
+For speed of development I used string literals anywhere I needed a string (messages, static html). In a production app, I would use string resource files for everything. This would make translation a lot easier if it is ever required in the future.
 
 
 
