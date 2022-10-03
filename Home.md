@@ -102,23 +102,28 @@ They can be generated and applied to your local sql server instance with Add-Mig
 
 In an imaginary future I would suggest the following improvements.
 
-## Add HTTPS support for local development
+### Add HTTPS support for local development
 Visual studio does this out of the box but won't work with linux containers (as used here), a simple improvement would be to script a self signed certificate on the two web containers to align with a prod environment.
 
-## Add authentication
+### Add authentication
 I opted against auth simply because there was no explicit requirement. Obviously in a real project both the api and web app would need to be secured. OAuth2 with SSO would make sense for the web app. The API would need an endpoint that generated a token used to call the other API endpoints.
 
-## Integration tests
+### Integration tests
 Unit tests are useful and give a degree of protection against regression issues. It is ideal however, to have proper end to end integration tests. Containers help with this but are not the complete solution, It would be nice to be able to spin up the containers, seed some data and have tests that access the endpoints from the outside while validating the results.
 
-## Load tests
+### Load tests
 Not much to say here, hammer the endpoints and monitor response times while profiling the database.
 
-## RBAC
+### RBAC
 Who can create and edit users (anyone right now)? Would need roles and permissions to determine who can do what.
 
-## Monitoring
+### Monitoring
 Real time monitoring would be a must if the app was deployed on the internet. e.g. Is the application up are there server or client errors?
+
+### Filtering and search
+e.g. Filter bug list by open | closed | all
+search by title
+search bugs assigned to a given user
 
 
 
