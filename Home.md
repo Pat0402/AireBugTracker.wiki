@@ -61,8 +61,32 @@ Primarily unit tests for the service and repository layer methods. The repo laye
 There is no custom javascript code used in the web app so I used manual testing with google chrome for the UI (normally I would test all latest browsers).
 It would be nice to add integration testing but I deemed it out of scope for this project given time constraints.
 
-##DB migrations
-They can be generated and applied to your local sql server instance with Add-Migration and Update-Database commands. If using docker, currently the latter needs to be run with -script and applied manually through sql server management studio, as there are no migrations to apply, EF with auto create the db on first access from either application. 
+## DB migrations
+They can be generated and applied to your local sql server instance with Add-Migration and Update-Database commands. If using docker, currently the latter needs to be run with -script and applied manually through sql server management studio, as there are no migrations to apply, EF with auto create the db on first access from either application.
+
+# Future development and improvements
+
+In an imaginary future I would suggest the following improvements.
+
+## Add HTTPS support for local development
+Visual studio does this out of the box but won't work with linux containers (as used here), a simple improvement would be to script a self signed certificate on the two web containers to align with a prod environment.
+
+## Add authentication
+I opted against auth simply because there was no explicit requirement. Obviously in a real project both the api and web app would need to be secured. OAuth2 with SSO would make sense for the web app. The API would need an endpoint that generated a token used to call the other API endpoints.
+
+## Integration tests
+Unit tests are useful and give a degree of protection against regression issues. It is ideal however, to have proper end to end integration tests. Containers help with this but are not the complete solution, It would be nice to be able to spin up the containers, seed some data and have tests that access the endpoints from the outside while validating the results.
+
+## Load tests
+Not much to say here, hammer the endpoints and monitor response times while profiling the database.
+
+## RBAC
+Who can create and edit users (anyone right now)? Would need roles and permissions to determine who can do what.
+
+## Monitoring
+Real time monitoring would be a must if the app was deployed on the internet. e.g. Is the application up are there server or client errors?
+
+
 
 
 
