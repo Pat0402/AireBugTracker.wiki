@@ -53,7 +53,7 @@ The solution implements the "Repository pattern" in a basic 3 tier way, I have s
 * I also considered making the Users name unique but people can obviously have the same name (in a real application there would be a unique username to identify the person) 
 * I opted for auto generated ints for the PK, if this was a real application I would have probably gone with GUID/UUID, ints can become a nightmare if you need to migrate data to other instances or environments.
 
-![image](https://user-images.githubusercontent.com/10773429/193604013-6e5f55c2-e3b7-470a-9b11-f6028fc0f4ff.png)
+![image](https://user-images.githubusercontent.com/10773429/193605374-f00ddeec-69d2-4d2b-a257-21dbbf585e34.png)
 
 ## CI
 
