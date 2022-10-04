@@ -86,7 +86,7 @@ The solution implements the "Repository pattern" in a basic 3 tier way, I have s
 * I opted for auto generated ints for the PK, if this was a real application I would have probably gone with GUID/UUID, ints can become a nightmare if you need to migrate data to other instances or environments.
 * The requirements doc only mentioned two states: Open | Closed, I opted for a bool/bit in sql for this. In reality there would probably be more than two and would warrant a varchar with an in code list of states (maybe an enum or string consts) or a lookup table. It would likely need a state change table also e.g. (Opened at this time,  Assigned at this time etc..) 
 
-![image](https://user-images.githubusercontent.com/10773429/193605374-f00ddeec-69d2-4d2b-a257-21dbbf585e34.png)
+![image](https://user-images.githubusercontent.com/10773429/193834066-96f734c6-0dec-4521-b3a7-dcfa99a52eae.png)
 
 ## CI
 There is a basic CI step that builds and runs unit tests using github actions, this triggers on a PR and Merge
