@@ -97,7 +97,7 @@ There is no custom javascript code used in the web app so I used manual testing 
 It would be nice to add integration testing but I deemed it out of scope for this project given time constraints.
 
 ## DB migrations
-They can be generated and applied to your local sql server instance with Add-Migration and Update-Database commands. If using docker, currently the latter needs to be run with -script and applied manually through sql server management studio, as there are no migrations to apply, EF with auto create the db on first access from either application.
+They can be generated and applied to your local sql server instance with Add-Migration and Update-Database commands. If using docker, currently the latter needs to be run with -script and applied manually through sql server management studio. As there are no migrations to apply, EF will auto create the db on first access from either application.
 
 # Future development and improvements
 
@@ -122,12 +122,7 @@ Who can create and edit users (anyone right now)? Would need roles and permissio
 Real time monitoring would be a must if the app was deployed on the internet. e.g. Is the application up are there server or client errors?
 
 ### Filtering, pagination and search
-Currently lacking all the standard stuff.
-e.g. Filter bug list by open | closed | all
-search by title<br>
-search bugs assigned to a given user
-get top N results
-sort on title
+Currently lacking all the standard stuff, there are "filter" methods on the two repository classes. The user one is not implemented, the Bug method filters by "IsOpen". Ideally the "specification" pattern wold be implemented on top of the repositories to allow flexible filtering.
 
 ### Convenience actions
 At the moment you have to go into the edit bug ui, uncheck "IsOpen" and save to close a bug.<BR>
