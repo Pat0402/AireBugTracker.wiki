@@ -119,7 +119,8 @@ Not much to say here, hammer the endpoints and monitor response times while prof
 Who can create and edit users (anyone right now)? Would need roles and permissions to determine who can do what.
 
 ### Monitoring
-Real time monitoring would be a must if the app was deployed on the internet. e.g. Is the application up are there server or client errors?
+Real time monitoring would be a must if the app was deployed on the internet. e.g. Is the application up? Are there server or client errors?
+If deployed to a cloud provider, you'll likely get this out of the box. If it's on prem, tooling may need to be installed. e.g. Prometheus  
 
 ### Filtering, pagination and search
 Currently lacking all the standard stuff, there are "filter" methods on the two repository classes. The user one is not implemented, the Bug method filters by "IsOpen". Ideally the "specification" pattern wold be implemented on top of the repositories to allow flexible filtering.
